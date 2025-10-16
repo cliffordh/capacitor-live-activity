@@ -1,4 +1,3 @@
-// web.ts
 import { WebPlugin } from '@capacitor/core';
 import type {
   LiveActivityPlugin,
@@ -35,4 +34,20 @@ export class LiveActivityWeb extends WebPlugin implements LiveActivityPlugin {
     console.warn('LiveActivity: getCurrentActivity is only available on iOS.');
     return undefined;
   }
+
+  async startObservingPushToStartToken(): Promise<void> {
+    console.warn('LiveActivity: startObservingPushToStartToken is only available on iOS.');
+  }
+
+addListener(
+  eventName: 'pushToStartToken',
+  _listenerFunc: (data: { token: string }) => void
+): Promise<import('@capacitor/core').PluginListenerHandle> {
+  console.warn(`LiveActivity: addListener('${eventName}') is only available on iOS.`);
+  return Promise.resolve({
+    remove: async () => {
+      console.warn('LiveActivity: removeListener is a no-op on web.');
+    },
+  });
+}
 }

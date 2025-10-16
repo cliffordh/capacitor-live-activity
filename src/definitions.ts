@@ -5,6 +5,8 @@
 // Author: Simon Kirchner
 // License: MIT
 
+import type { PluginListenerHandle } from '@capacitor/core';
+
 export interface LiveActivityPlugin {
   /**
    * Starts a new Live Activity on iOS using the provided options.
@@ -13,6 +15,13 @@ export interface LiveActivityPlugin {
    * @platform iOS
    */
   startActivity(options: StartActivityOptions): Promise<void>;
+
+  startObservingPushToStartToken(): Promise<void>;
+
+  addListener(
+    eventName: 'pushToStartToken',
+    listenerFunc: (data: { token: string }) => void
+  ): Promise<PluginListenerHandle>;
 
   /**
    * Updates the currently active Live Activity.

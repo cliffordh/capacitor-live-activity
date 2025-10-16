@@ -146,6 +146,8 @@ The demo is designed to run on real iOS devices and showcases multiple Live Acti
 <docgen-index>
 
 * [`startActivity(...)`](#startactivity)
+* [`startObservingPushToStartToken()`](#startobservingpushtostarttoken)
+* [`addListener('pushToStartToken', ...)`](#addlistenerpushtostarttoken-)
 * [`updateActivity(...)`](#updateactivity)
 * [`endActivity(...)`](#endactivity)
 * [`isAvailable()`](#isavailable)
@@ -172,6 +174,31 @@ Starts a new Live Activity on iOS using the provided options.
 | **`options`** | <code><a href="#startactivityoptions">StartActivityOptions</a></code> |
 
 **Since:** 0.0.1
+
+--------------------
+
+
+### startObservingPushToStartToken()
+
+```typescript
+startObservingPushToStartToken() => Promise<void>
+```
+
+--------------------
+
+
+### addListener('pushToStartToken', ...)
+
+```typescript
+addListener(eventName: 'pushToStartToken', listenerFunc: (data: { token: string; }) => void) => Promise<PluginListenerHandle>
+```
+
+| Param              | Type                                               |
+| ------------------ | -------------------------------------------------- |
+| **`eventName`**    | <code>'pushToStartToken'</code>                    |
+| **`listenerFunc`** | <code>(data: { token: string; }) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
 
 --------------------
 
@@ -279,6 +306,13 @@ Options for starting a Live Activity.
 | **`attributes`**   | <code><a href="#record">Record</a>&lt;string, string&gt;</code> | Immutable attributes that are part of the Live Activity.  |
 | **`contentState`** | <code><a href="#record">Record</a>&lt;string, string&gt;</code> | Initial content state (dynamic values).                   |
 | **`timestamp`**    | <code>number</code>                                             | Optional timestamp (Unix) when the Live Activity started. |
+
+
+#### PluginListenerHandle
+
+| Prop         | Type                                      |
+| ------------ | ----------------------------------------- |
+| **`remove`** | <code>() =&gt; Promise&lt;void&gt;</code> |
 
 
 #### UpdateActivityOptions

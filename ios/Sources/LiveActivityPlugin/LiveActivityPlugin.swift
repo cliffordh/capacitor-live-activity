@@ -1,5 +1,6 @@
 import Capacitor
 import Foundation
+import ActivityKit
 
 @available(iOS 16.2, *)
 @objc(LiveActivityPlugin)
@@ -14,6 +15,7 @@ public class LiveActivityPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "isAvailable", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "isRunning", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getCurrentActivity", returnType: CAPPluginReturnPromise),
+	CAPPluginMethod(name: "startObservingPushToStartToken", returnType: CAPPluginReturnPromise),
     ]
 
     private let implementation = LiveActivity()
@@ -37,6 +39,20 @@ public class LiveActivityPlugin: CAPPlugin, CAPBridgedPlugin {
             }
         }
     }
+
+	@objc func startObservingPushToStartToken(_ call: CAPPluginCall) {
+	    Task {
+            if #available(iOS 17.2, *) {
+                for await data in Activity<GenericAttributes>.pushToStartTokenUpdates {
+                    let token = data.map { String(format: "%02x", $0) }.joined()
+                    self.notifyListeners("pushToStartToken", data: ["token": token])
+                }
+            } else {
+                // Fallback on earlier versions
+            }
+	    }
+	    call.resolve()
+	}
 
     @objc func updateActivity(_ call: CAPPluginCall) {
         guard let id = call.getString("id"),
